@@ -1,0 +1,25 @@
+import type { Metadata } from 'next'
+import { Sora } from 'next/font/google'
+import './globals.css'
+
+const sora = Sora({ 
+  subsets: ['latin'],
+  variable: '--font-sora',
+})
+
+export const metadata: Metadata = {
+  title: 'ClauseGuard - AI Contract Analyzer',
+  description: 'Instantly flag risky clauses in contracts before signing',
+}
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
+  return (
+    <html lang="en" className={sora.variable}>
+      <body className={`${sora.className} antialiased`}>{children}</body>
+    </html>
+  )
+}
